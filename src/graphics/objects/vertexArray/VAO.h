@@ -15,13 +15,10 @@ private:
 public:
 	VAO();
 	~VAO();
-	void init();
-	[[nodiscard]] GLuint getID() const;
 	void attachVertexBuffer(GLuint slot, const GLuint& vbo, GLsizei stride) const;
 	void attachElementBuffer(const GLuint& eboID) const;
 	void addAttrib(GLuint location, GLuint slot, GLint count, GLenum type, GLuint offset) const;
 	void Bind() const;
-	void Unbind() const;
 };
 
 #endif

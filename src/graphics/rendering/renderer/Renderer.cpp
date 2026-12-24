@@ -8,12 +8,6 @@ Renderer::Renderer():
     ebo(drawType)
 {
 
-    //generate all of the buffers
-    //===========================//
-    screenVAO.init();
-    vao.init();
-
-
 
     vertices = {
         // positions                          // colors           // texture coords

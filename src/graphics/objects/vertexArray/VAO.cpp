@@ -1,11 +1,9 @@
 #include "graphics/objects/vertexArray/VAO.h"
 //Vertex Array Object ===============================
 
-VAO::VAO()=default;
-
-void VAO::init(){
-	 glCreateVertexArrays(1, &ID);
-}
+VAO::VAO() {
+	glCreateVertexArrays(1, &ID);
+};
 
 
 
@@ -29,9 +27,6 @@ void VAO::Bind() const
 	glBindVertexArray(ID);
 }
 
-GLuint VAO::getID() const {
-	return ID;
-}
 
 VAO::~VAO()
 {
