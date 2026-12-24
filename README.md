@@ -38,7 +38,8 @@ a small OpenGL 4.6 starter with Direct State Access (DSA)
 
 ## Known issues 
 
-- **two-phase init left in `VAO`:** [`VAO::init()`](src/graphics/objects/vertexArray/VAO.h) has to be called after construction. but fuck vao nobody likes vao. Yes i will fix it "eventually"
 - **`ImageLoader` doesnt use DSA :** [ImageLoader.cpp](src/graphics/ImageLoader/ImageLoader.cpp) uses `glGenTextures` and `glBindTexture` never deletes the texture it creates (it also leaks it if loading fails :] )  and always uploads as `GL_RGB` for some reason.!!
 - **an exception in GLFW callback:** `FBO::resize` throws `std::runtime_error` when the framebuffer is incomplete. GLFW is a C library and cannot do C++ exceptions.
 - **generated header lives in `src/`:** `generated_shaders.h` is written into the source tree by CMake 
+
+small note: All of my git history was wiped bc i fucked up smt
