@@ -5,8 +5,7 @@
 #include "graphics/window/Window.h"
 #include "graphics/rendering/shader/generated_shaders.h"
 #include "graphics/rendering/renderer/Renderer.h"
-#include "graphics/ImageLoader/ImageTexture.h"
-#include "graphics/ImageLoader/ImageLoader.h"
+#include "graphics/ImageLoader/ImageObject.h"
 #include <optional>
 
 
@@ -17,8 +16,8 @@ int main(){
     std::optional<Shader> shader;
     std::optional <Shader> screenShader;
     std::optional <Renderer> renderer;
+    std::optional<ImageObject> texture;
     //@todo move image loader into optional
-    ImageTexture imageTexture;
     try{
         window.emplace(800,800, [&renderer](int w, int h) {
             if( renderer) { renderer->fbo.resize(w,h); }
@@ -27,7 +26,7 @@ int main(){
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
         renderer.emplace();
         window->notifyResize(); // resize the window so it calls the  frame buffer resize callback and  resizes the FBO texture into correct size
-        imageTexture = ImageLoader::loadImage(ASSETS_DIR "/textures/container.jpg");
+        texture.emplace(ASSETS_DIR "/textures/container.jpg");
         //@todo compile the image into bytes and store it in code
 
     }catch (const std::runtime_error& error) {
@@ -65,7 +64,7 @@ int main(){
             glClear(GL_COLOR_BUFFER_BIT);
 
             shader->use();
-            glBindTexture(GL_TEXTURE_2D, imageTexture.ID);
+            texture->bind();
             renderer->DrawElements();
         renderer->fbo.Unbind();
         //glDisable(GL_DEPTH_TEST); // future proofing for 3D
