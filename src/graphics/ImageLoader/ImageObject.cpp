@@ -11,11 +11,11 @@ ImageObject::ImageObject(const std::string& filePath) {
     glCreateTextures(TYPE, 1, &ID);
     bind();
     //set the texture wrapping parameters
-    glTextureParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);  // set texture warping method
-    glTextureParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTextureParameteri(ID, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);  // set texture warping method
+    glTextureParameteri(ID, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     //https://learnopengl.com/Getting-started/Textures
-    glTextureParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); // what typo of filter to use when scaling up and..
-    glTextureParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);               // when scaling down
+    glTextureParameteri(ID, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); // what typo of filter to use when scaling up and..
+    glTextureParameteri(ID, GL_TEXTURE_MAG_FILTER, GL_LINEAR);               // when scaling down
 
     imageData = stbi_load(filePath.c_str(), &width, &height, &channels,0);
 

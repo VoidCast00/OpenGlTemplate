@@ -30,6 +30,8 @@ Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    //debug on
+    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
 
     // create a window pointer
     window = glfwCreateWindow(WIDTH, HEIGHT, "OpenGlTemplate", nullptr, nullptr);
@@ -37,7 +39,6 @@ Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction
     {
         throw std::runtime_error("failed to create a window");
     }
-    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
 
     glfwMakeContextCurrent(window); // apply the window
     glfwSetWindowUserPointer(window, this); // pass "this" - *Window* inside the "framebuffer_size_callback" function
