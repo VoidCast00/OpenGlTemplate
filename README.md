@@ -38,7 +38,7 @@ a small OpenGL 4.6 starter with Direct State Access (DSA)
 
 ## Known issues 
 
-- **`ImageLoader` doesnt use DSA :** [ImageLoader.cpp](src/graphics/ImageLoader/ImageLoader.cpp) uses `glGenTextures` and `glBindTexture` never deletes the texture it creates (it also leaks it if loading fails :] )  and always uploads as `GL_RGB` for some reason.!!
+- **`ImageLoader`:** [ImageLoader.cpp](src/graphics/ImageLoader/ImageLoader.cpp) always uploads as `GL_RGB` for some reason.!!
 - **an exception in GLFW callback:** `FBO::resize` throws `std::runtime_error` when the framebuffer is incomplete. GLFW is a C library and cannot do C++ exceptions.
 - **generated header lives in `src/`:** `generated_shaders.h` is written into the source tree by CMake 
 
